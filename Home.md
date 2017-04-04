@@ -1,5 +1,7 @@
 # Welcome to the ircgram++ wiki!
 
+![IRCGram++](http://esfriki.com/f/ircgrampp-256.png)
+
 # Configure as service
 
 ## systemd as user
