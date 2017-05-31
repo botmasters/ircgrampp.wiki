@@ -4,6 +4,10 @@
 
 # Configure as service
 
+## systemd as root
+
+This is new feature in a *next* release v0.1.8, to test this feature see [[v0.1.8 with systemd]].
+
 ## systemd as user
 
 In version 0.1.x ircgram uses the user's home to store the configuration and channels information, in version [[0.2.x]] and follow can use the ```/etc``` directory. In the meantime, we go to create the unit as user service.
