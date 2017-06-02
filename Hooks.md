@@ -59,3 +59,42 @@
 ### [async] telegramchannel:message.send:before (message, options)
 
 ### [void] telegramchannel:message.send:after (telegramResponse)
+
+## IRCChannel (irc.IRCChannel)
+
+### [sync] ircchannel:create:before (channel, IRCConnection connection)
+
+### [void] ircchannel:create:after (IRCChannel instance)
+
+### [async] ircchannel:handle.message:before (nick, message)
+
+### [async] ircchannel:handle.action:before (nick, message)
+
+### [async] ircchannel:handle.join:before (nick)
+
+### [async] ircchannel:handle.left:before (nick)
+
+### [async] ircchannel:handle.topic:before (channel, topic, nick, message)
+
+### [async] ircchannel:nick.change:before (old, new)
+
+### [async] ircchannel:message.send:before(msg)
+
+### [void] ircchannel:message.send:after(messageData)
+
+### [void] ircchannel:destroy:after (IRCChannel channel)
+
+## IRCConnection (irc.IRCConnection)
+
+### [sync] ircconnection:create:before (options)
+
+### [void] ircconnection:create:after (IRCConnection instance)
+
+### [async] ircconnection:wait.for.connection:after ()
+
+### [sync] ircconecction:add.channel:before(channelName)
+
+### [sync] ircconecction:add.channel:after(IRCChannel channel)
+
+### [async] ircconecction:remove.channel:before(channelName)
+
