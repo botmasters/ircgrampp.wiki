@@ -16,7 +16,7 @@
 
 ## UserBridge (bridge.UserBridge)
 
-### [sync] userbridge:create:before (name, options)
+### [sync] userbridge:create:before (userData, options)
 
 ### [void] userbridge:create:after (UserBridge instance)
 
@@ -24,7 +24,7 @@
 
 ### [void] userbridge:get.channel:after (IrcChannel instance)
 
-### [sync] userbridge:get.by.options:before (nick, options)
+### [sync] userbridge:get.by.options:before (userData, options)
 
 ### [sync] userbridge:get.by.options:after (UserBridge instance)
 
@@ -34,11 +34,11 @@
 
 ### [void] bridge:create:after (Bridge instance)
 
-### [sync] bridge:get.irc.user:before (username)
+### [sync] bridge:get.irc.user:before (userData)
 
 ### [sync] bridge:get.irc.user:after (UserBridge user)
 
-### [sync] bridge:get.irc.user.channel:before (username)
+### [sync] bridge:get.irc.user.channel:before (userData)
 
 ### [sync] bridge:get.irc.user.channel:after (IrcChannel userChannel)
 
@@ -46,3 +46,16 @@
 
 ### [async] bridge:telegram.handle.message:before (user, message)
 
+## TelegramChannel (telegram.TelegramChannel)
+
+### [sync] telegramchannel:create:before (channel, connector)
+
+### [void] telegramchannel:create:after (TelegramChannel instance)
+
+### [async] telegramchannel:handle.message:before (user, message, channelInfo)
+
+### [async] telegramchannel:set.data:before (data, sync)
+
+### [async] telegramchannel:message.send:before (message, options)
+
+### [void] telegramchannel:message.send:after (telegramResponse)
