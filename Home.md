@@ -2,63 +2,31 @@
 
 ![IRCGram++](http://esfriki.com/f/ircgrampp-256.png)
 
+# Install and run
+
+Install in global:
+
+    $ sudo npm install -g ircgrampp
+
+Now you can run the `ircgrampp` command:
+
+    $ ircgrampp --help
+
+# Configure telegram bot
+
+1. Add [BotFather](https://telegram.me/BotFather) to yours contacts
+2. Set up your bot with `/newbot`, and follow instructions
+3. Use the `/setprivacy` command with `BotFather` to allow your bot to see all (set to 'Disable')
+4. Copy the bot `api key`
+5. Add the new bot at your telegram channel
+
 # Configure as service
 
-## systemd as root
-
-This is new feature in a *next* release v0.1.8, to test this feature see [[v0.1.8 with systemd]].
-
-## systemd as user
-
-In version 0.1.x ircgram uses the user's home to store the configuration and channels information, in version [[0.2.x]] and follow can use the ```/etc``` directory. In the meantime, we go to create the unit as user service.
-
-You can start all bridges at the same time, with the same unit file, or manage each bridge taking advantage of the ```--only``` option.
-
-To manage all bridges with a simple unit, we need to create the file: ```~/.local/share/systemd/user/ircgrampp.service``` (The path may not exist), with te follow content:
-
-```systemd
-[Unit]
-Description=Telegram <-> IRC bridge
-
-[Service]
-TimeoutStartSec=5
-Restart=always
-Environment="DEBUG='session,bridge'"
-ExecStart=/usr/bin/ircgrampp start
-
-[Install]
-WantedBy=default.target
-```
-
-To start all bridges execute:
-
-    $ systemctl --user start ircgrampp
-
-And to enable:
-
-    $ systemctl --user enable ircgrampp
-
-The other option is make a service by each bridge, and manage the bridges with systemd, we need to do other file called ```~/.local/share/systemd/user/ircgrampp@.service``` *(notice the **@**)*, with the follow content:
-
-```systemd
-[Unit]
-Description=Telegram <-> IRC bridge for %i
-
-[Service]
-TimeoutStartSec=5
-Restart=always
-Environment="DEBUG='session,bridge'"
-ExecStart=/usr/bin/ircgrampp start --only %i
-
-[Install]
-WantedBy=default.target
-```
-In this case, we can control manually each bridge starting service as:
-
-    $ systemctl --user start ircgrampp@bridgename
+* See how configure with [[systemd]]
+* Or [use with docker](https://hub.docker.com/r/botmasters/ircgrampp/)
 
 # Versions
 
-Actual version is 0.1.0-beta. For development version clone develop.
+Actual version is 0.3.0-beta. For development version clone develop.
 
 For others version see [[Changelog]].
